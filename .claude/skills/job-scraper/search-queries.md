@@ -29,6 +29,38 @@ Each priority has two kinds of block. **Plain terms** blocks are what the portal
 
 **Organize by function, not job title.** The same underlying work carries different titles across companies and markets (a "Data Scientist" role at one employer may be posted as "Insights Analyst" or "Data Consultant" at another). Name each priority category after the function it covers, and list several plausible job titles as query variants within that category rather than betting an entire priority tier on one exact title string.
 
+## Werkstudent Query Patterns (Germany)
+
+This fork searches for **working-student, internship and thesis roles in Germany**. These patterns apply on top of the priorities below. `/setup` fills the priorities; these rules stay as they are.
+
+**Every role term gets an engagement prefix, in German and English.** A bare "Robotics Engineer" query returns full-time roles that the Werkstudent Gate in `04-job-evaluation.md` then rejects. For each title or skill in a priority block, the plain-terms list carries these variants:
+
+```
+Werkstudent <term>
+Working Student <term>
+Praktikum <term>            (only if the Availability block's "Open to" includes internships)
+Abschlussarbeit <term>      (only if it includes a thesis; also "Masterarbeit <term>")
+```
+
+Use the German noun forms for German terms (`Werkstudent Softwareentwicklung`, `Werkstudent Embedded Systems`, `Werkstudent Robotik`). Portals that ignore word order still benefit, because "Werkstudent" in the title is the strongest single filter. `studentische Hilfskraft` and `HiWi` find university and research-institute roles; add them to Priority 1 if the candidate wants research jobs.
+
+**German job boards** (WebSearch `site:` fallback until a portal CLI is installed via `/add-portal`):
+
+```
+site:stepstone.de "Werkstudent" "<term>" <city>
+site:de.indeed.com "Werkstudent" "<term>" <city>
+site:linkedin.com/jobs "Working Student" "<term>" Germany
+site:workingstudentjobs.de "<term>"
+site:jobvector.de "Werkstudent" "<term>"
+site:get-in-it.de "Werkstudent" "<term>"
+```
+
+Also add a `site:` line for your university's job board and for the career sites of large employers near you: big engineering companies and research institutes often post Werkstudent roles on their own sites first. Boards that need a login (XING, most university portals behind SSO) cannot be scraped; `/add-portal` declines them.
+
+**Location.** Werkstudent jobs have to fit around lectures, so keep the radius to what is reachable by public transport (the Deutschlandticket area you actually commute in) plus `remote` / `hybrid` variants. Fill the **Location Filter** section below with that radius.
+
+**Timing.** Many Werkstudent and internship postings appear in the weeks before a semester starts (August-October and January-March). Scrape more often in those windows.
+
 ### Priority 1: [YOUR_PRIMARY_ROLE_TYPE]
 
 These match your strongest and most desired career direction.

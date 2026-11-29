@@ -1,5 +1,5 @@
 ---
-framework_version: 1.0.4
+framework_version: 1.0.4-de.1
 ---
 
 # Cover Letter Templates and Tailoring Guide
@@ -158,7 +158,40 @@ Escape these wherever they appear in body text:
 ### Non-English Cover Letters
 - Same template structure, just write content in the posting's language
 - Adjust date format to local convention
-- Adjust closing to local convention (e.g. "Med venlig hilsen," for Danish)
+- Adjust closing to local convention (German: see **Anschreiben** below)
+
+### Anschreiben (German employers, Werkstudent roles)
+
+Applies to every application to a German employer. Write in German for a German-language posting and in English for an English-language one; the structure below is the same in both.
+
+**Subject line (Betreff).** A bold line between the date and the salutation, no "Betreff:" label, naming the role and any reference number from the posting:
+
+```latex
+\currentdate{\today}
+\lettercontent{{\fontspec[Path = OpenFonts/fonts/raleway/]{Raleway-Bold}Bewerbung als Werkstudent Robotik-Softwareentwicklung (Kennziffer 12345)}}
+\lettercontent{Sehr geehrte Frau Müller,}
+```
+
+`\lettercontent{}` loads Raleway-Medium with no bold face, so `\textbf` silently falls back to regular weight; switch to `Raleway-Bold` inside the group as shown. English version: same wrapper around `Application: Working Student, Robotics Software (Ref. 12345)`.
+
+**Salutation.** German: `Sehr geehrte Frau <Nachname>,` / `Sehr geehrter Herr <Nachname>,` when the contact is named, otherwise `Sehr geehrte Damen und Herren,`. Use `Hallo <Vorname>,` only when the posting itself addresses applicants with "du" (common at startups). After the comma the first word is lowercase unless it is a noun. English: as in **Salutation** above.
+
+**Du or Sie.** Match the posting: a posting that says "du" gets "du" throughout; otherwise "Sie". Never mix.
+
+**Closing.** German: `Mit freundlichen Grüßen` (no comma) and the name. English: `Kind regards,`.
+
+**Date.** German letters use `Erlangen, 29.11.2026` style (city, then DD.MM.YYYY); set `\currentdate{<City>, <DD.MM.YYYY>}` for German letters.
+
+**Werkstudent essentials** - every Werkstudent letter states, in one sentence near the end and matching the profile's **Availability** block exactly:
+- the degree programme and current semester, and the university;
+- hours per week available during the lecture period (and in semester breaks, if more);
+- the earliest start date (Eintrittstermin) and, if relevant, how long the candidate can stay (bounded by **Enrolled until**).
+
+Example: `Ich studiere im 2. Semester Autonomy Technologies (M.Sc.) an der FAU Erlangen-Nürnberg und kann ab dem 01.01.2027 bis zu 20 Stunden pro Woche arbeiten, in den Semesterferien gern auch mehr.`
+
+**Salary expectation (Gehaltsvorstellung).** Only when the posting asks for it, and only from a figure the candidate has given in their profile; for a Werkstudent role, state it as an hourly gross rate (e.g. `18 € brutto pro Stunde`). Never invent a figure; ask the candidate if the profile has none.
+
+**Keep it short.** German Werkstudent letters are read fast: the 250-300 word budget above is a maximum, not a target.
 
 ## Checklist Before Finalizing
 - [ ] No em-dashes (use commas or periods instead)
@@ -171,6 +204,8 @@ Escape these wherever they appear in body text:
 - [ ] Fits on one page
 - [ ] Language matches the job posting language
 - [ ] Salutation is appropriate (named person if possible)
+- [ ] German employer: subject line, matching du/Sie, correct German salutation and closing (see **Anschreiben**)
+- [ ] Werkstudent role: programme and semester, hours per week and earliest start stated, matching the Availability block
 - [ ] Headline is engaging and specific, not generic
 
 ## Submission Guidelines (Best Practice)

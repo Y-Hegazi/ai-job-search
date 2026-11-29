@@ -164,6 +164,12 @@ Every skill file under `.claude/skills/job-application-assistant/` opens with a 
 ### Work authorization
 - **Work authorization:** [YOUR_WORK_AUTHORIZATION]
 
+### Availability
+- **Enrolled until:** [YOUR_ENROLLMENT_END]
+- **Hours per week:** [YOUR_SEMESTER_HOURS] in the lecture period; [YOUR_BREAK_HOURS] in semester breaks
+- **Earliest start:** [YOUR_EARLIEST_START]
+- **Open to:** [YOUR_ENGAGEMENT_TYPES] <!-- e.g. "Werkstudent, voluntary internship, Master's thesis from 2027-10" -->
+
 ### Languages
 
 | Language | Level | Notes |

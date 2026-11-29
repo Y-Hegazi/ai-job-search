@@ -1,5 +1,5 @@
 ---
-framework_version: 1.3.0
+framework_version: 1.3.0-de.1
 ---
 
 # Job Evaluation Framework
@@ -35,6 +35,32 @@ A role that fails this gate is not scored and not drafted. Everything below appl
 Some permits limit *hours* or *start date* (a student visa with a term-time cap, a permit that begins on graduation). Check those here, separately from the eligibility question above: they fail for different reasons and need different answers. `/setup` Step 3.4 writes the limits into the line below, replacing its value rather than adding another block, and `/reset profile` restores the placeholder. Each limit names its country, like the Work authorization entries, and applies only to postings in that country, for example `United Kingdom: 20 hours/week in term time until 2027-06`. While the line holds the placeholder, or no limit names the posting's country, skip this check. An `until` date is when that limit ends, not a permit expiry: the limit applies to work before that date and not after it. Permit expiry belongs in the Work authorization entry. Otherwise, before scoring, compare the posting's hours and start date against each limit still in force on the role's start date. A clash fails this gate the same way an eligibility failure does: do not score or draft the role, and report it to the user quoting the conflicting hours or start date from both the posting and the limit.
 
 - **Permit limits:** [YOUR_PERMIT_TIMING_LIMITS]
+
+## Werkstudent Gate — run before scoring
+
+This fork targets **Werkstudent (working student) roles in Germany**, plus internships and thesis positions where the profile's **Availability** block (CLAUDE.md / `01-candidate-profile.md`) says the candidate is open to them. It is a hard filter on the *engagement type*, separate from the Permit timing gate above: that gate asks what the candidate's residence permit allows; this one asks whether the role is a student job at all, and whether it fits the candidate's enrollment and semester schedule. Both can fail independently, and both are reported.
+
+Read the posting's title, hours, contract type and requirements **verbatim** and classify:
+
+| Posting says | Verdict |
+|---|---|
+| Full-time permanent role ("Vollzeit", "unbefristet", 35-40h/week) with no student or part-time option | **FAIL — hard stop.** Not a student job. |
+| Seniority the candidate cannot meet ("Senior", "Lead", "5+ Jahre Berufserfahrung", "abgeschlossenes Studium" required *before* start) | **FAIL — hard stop.** Quote the requirement. |
+| More than **20 hours/week during the lecture period** (Vorlesungszeit) | **FAIL — hard stop.** Above 20h/week the Werkstudentenprivileg (reduced social-insurance contributions) no longer applies, so employers rarely make an exception; the candidate can still ask, so report it rather than dropping silently. |
+| "Werkstudent", "Working Student", "studentische Hilfskraft", "HiWi" / research assistant at a university or institute, 8-20h/week in semester | **PASS.** |
+| Pflichtpraktikum (mandatory internship) required by the study regulations, when the candidate's programme does not require one | **FLAG.** Many employers only offer mandatory internships; quote the line and let the candidate judge. |
+| Voluntary internship (freiwilliges Praktikum) or full-time semester-break work | **PASS if the Availability block says the candidate is open to it**, otherwise **FLAG**. |
+| Abschlussarbeit / thesis position (Master's thesis) | **PASS if the Availability block says the candidate is open to a thesis**, otherwise **FLAG**. Note the expected thesis start in the report. |
+| Required duration or start date conflicts with the **enrollment end date** in the Availability block (e.g. "mindestens 12 Monate" when enrollment ends in 8) | **FLAG.** Quote both dates. Many employers are flexible on duration; few are flexible on enrollment, since Werkstudent status ends with exmatriculation. |
+| Silent on hours | **PROCEED, mark unverified.** Most Werkstudent ads say "bis zu 20 Std./Woche"; ask in the cover letter's availability sentence rather than assuming. |
+
+**Non-EU students** on a §16b AufenthG student permit also have an annual cap (140 full or 280 half working days per calendar year, with semester-break work counting toward it). That belongs on the **Permit limits** line above, for example `Germany: student permit, 140 full / 280 half days per calendar year, 20 hours/week in lecture period until 2028-03`, so the Permit timing gate checks it.
+
+**Every Werkstudent role requires enrollment** (Immatrikulation) for the whole contract; postings often ask for an enrollment certificate (Immatrikulationsbescheinigung). Never draft a claim of enrollment beyond the end date in the Availability block.
+
+**In `/rank` and `/scrape`** this gate reports through the Location & Logistics dimension below (hours and contract type are logistics): a FAIL here is `location_verdict: "FAIL"` and a FLAG is `"FLAG"`, with the gap bullet starting `Werkstudent Gate:` and quoting the posting line. That keeps the existing shortlist veto without a new field.
+
+A role that fails this gate is not scored and not drafted.
 
 ## Language Gate — run before scoring
 
@@ -73,6 +99,8 @@ How well do the required/preferred skills align with the candidate's capabilitie
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for? Match on the function and nature of the work performed, not the literal job title - a "Data Consultant" and a "Data Scientist" role can be functionally identical.
 
+**Werkstudent scoring:** a working-student posting does not expect years of industry experience, so do not score a candidate down for having little. Score the *evidence of doing the work*: university and personal projects, thesis and lab work, coursework with hands-on components, freelance work, teaching or course creation, open-source contributions, hackathons and student teams. A shipped project in the posting's stack (e.g. a ROS2 robot, an embedded firmware build) counts as direct experience for the 80-100 band. Industry experience the posting explicitly asks for ("erste Praxiserfahrung", "first practical experience") is satisfied by internships, freelance or earlier student jobs.
+
 | Score | Meaning |
 |-------|---------|
 | 80-100 | Direct experience in the same domain and role type |
@@ -97,7 +125,10 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range: PASS
+- Werkstudent Gate verdict (above): FAIL or FLAG carries through here
+- Hours fit the semester schedule in the Availability block (≤20h/week in lecture period): PASS
+- Within commute range by public transport (Deutschlandticket / semester ticket area, or the commute limit in the profile): PASS
+- Hybrid or remote with on-site days the candidate can combine with lectures: PASS
 - Remote with occasional office: PASS
 - Requires relocation: FAIL (deal-breaker)
 - Frequent international travel: FLAG (discuss with user)
@@ -121,6 +152,8 @@ Does this role advance career goals and contain tasks that energize?
 - Tasks that energize: [YOUR_ENERGIZING_TASKS]
 - Tasks that drain: [YOUR_DRAINING_TASKS]
 - Non-task factors: leadership style, department culture, company values, degree of autonomy
+
+**Werkstudent career signals** (score these as part of Career Alignment): real development tasks rather than support or data entry; a named mentor or team; overlap with the M.Sc. focus or a possible thesis topic (Abschlussarbeit); a track record of converting working students to full-time hires (Übernahme). A role that offers none of these, whatever the brand, sits in the 40-59 band.
 
 **Life situation alignment:** Consider personal constraints:
 - **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
@@ -182,7 +215,7 @@ Present the evaluation as:
 
 ### Company Research Checklist
 - [ ] Checked company website (mission, values, recent news)
-- [ ] Checked review sites (Glassdoor, Jobindex, etc.)
+- [ ] Checked review sites (kununu, Glassdoor, etc.)
 - [ ] Checked LinkedIn for team size, recent hires, connections
 - [ ] Checked media for restructuring, growth, or workplace issues
 - [ ] Identified network contacts who may know the team/manager

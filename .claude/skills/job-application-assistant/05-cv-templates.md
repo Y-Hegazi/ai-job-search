@@ -1,5 +1,5 @@
 ---
-framework_version: 1.4.10
+framework_version: 1.4.10-de.1
 ---
 
 # CV Templates and Tailoring Guide
@@ -20,7 +20,7 @@ All CVs use the moderncv LaTeX package with the "banking" style and "blue" color
 cd cv && lualatex -interaction=nonstopmode main_<company>_<role>.tex
 ```
 
-Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. Any page count other than 2 is a failure that must be fixed before presenting to the user.
+Expected output: `Output written on main_<company>_<role>.pdf (1 page, ...)` or `(2 pages, ...)`. Three or more pages is a failure that must be fixed before presenting to the user, and so is a second page that is mostly empty (see **Page Budget** below).
 
 ### Missing LaTeX packages
 
@@ -251,7 +251,7 @@ Related trap: a bullet whose text begins with a literal `[` must be braced - `\i
 After writing the CV and before presenting to the user, always compile and visually inspect the PDF. Iterate until the layout is clean. Workflow:
 
 1. Run `lualatex -interaction=nonstopmode main_<company>_<role>.tex` (a missing `.sty`/`.cls`: see **Missing LaTeX packages** above)
-2. Check the output page count: must be exactly 2
+2. Check the output page count: 1 or 2, never 3, and a second page must be substantially full (see **Page Budget**)
 3. Read the PDF via the Read tool and visually inspect both pages
 4. Check for **orphaned entries**: a `\cventry` title line must never sit alone at the bottom of page 1 with its bullets on page 2
 
@@ -274,7 +274,20 @@ Add `\enlargethispage{2-3\baselineskip}` before a late section (e.g., before `\s
 Cut content — do not compress geometry or `\vspace`. See "Relevance-weighted cutting" below for the rule.
 
 **Problem: content finishes early on page 2 (feels thin)**
-Restore the highest-relevance item that was previously cut — a CV that ends mid-page 2 looks incomplete.
+Restore the highest-relevance item that was previously cut — a CV that ends mid-page 2 looks incomplete. If nothing relevant is left to restore and page 2 holds only a few lines, go the other way: cut to a clean single page by the relevance-weighted rule below.
+
+## German Lebenslauf Conventions (Werkstudent)
+
+These apply whatever language the CV is written in, because the reader is a German employer:
+
+- **Tabular, reverse-chronological layout** with dates on the left: moderncv's `\cventry` already does this.
+- **Dates as `MM/YYYY`**, ranges joined by a single ASCII hyphen (`10/2025-present`, `03/2024-09/2024`), per **Date fields must be ASCII ranges** below.
+- **No photo by default.** Anti-discrimination law (AGG) has made photos optional, many employers now prefer CVs without one, and English-language tech postings rarely expect one. Add one only if the candidate asks.
+- **Personal data stays minimal:** name, city, phone, email, LinkedIn, GitHub. Date of birth, nationality and marital status are not needed. A one-line work-permit note is optional for a candidate who wants to pre-empt the question, and must match the **Work authorization** line in the profile word for word.
+- **Grades:** include a degree's grade only if it helps, and only as the candidate's documents state it (a grade officially converted to the German scale by the university or uni-assist, or the original grade with its scale). Never convert a grade yourself.
+- **Signature and date at the bottom** are traditional on a German CV but optional, and add nothing for an ATS. Leave them off unless the candidate asks.
+- **German section headings** when the CV language is German: `Profil`, `Kenntnisse`, `Studium` / `Ausbildung`, `Projekte`, `Berufserfahrung` / `Praktische Erfahrung`, `Sprachen`, `Auszeichnungen`, `Referenzen`, and `Referenzen auf Anfrage.` An in-progress degree reads `voraussichtlicher Abschluss <Monat Jahr>`.
+- **Availability belongs on the CV too** for a student: the profile statement names hours/week and earliest start, matching the profile's Availability block and the cover letter.
 
 ## ATS Parseability
 
@@ -321,14 +334,21 @@ Two independent causes, both easy to avoid:
 
 **Cause 1 is mechanical in step 5d**: `python3 tools/verify_pdf.py cv/main_<company>_<role>.pdf --ascii-dates` scans the raw text layer for a year joined to a Unicode dash and exits 1 naming each hit with its code point (`U+2013 in 'Role Title 2016–2024'`). It deliberately reads the raw layer: the fold that lets `--contains "2016-2024"` match what the template renders maps that same en-dash back to `-`, so `--contains` can never see this. A year on either side of the dash is enough, so `Mar 2016 – Jul 2016` and `2016 – Present` are caught too; a numeric range with no year (`EUR 600k–1M`) is left alone. **Cause 2 stays a read-through check**: after extracting the text layer, confirm every experience entry shows a start *and* an end. Because both failures are silent and invisible in the PDF, the candidate otherwise discovers them only while filling in the application form.
 
-## Page Budget - Hard 2-Page Limit
+## Page Budget - 1 or 2 Full Pages (Werkstudent CV)
 
-The CV **must** fit on exactly 2 pages when compiled. Use these content limits as a guide:
+A working-student CV is **one page, or two full pages**, never three, and never one-and-a-half. German recruiters screening Werkstudent applications expect a short CV, so:
+
+- **Default to 1 page** when the candidate's posting-relevant material (projects, earlier jobs, freelance work, teaching) fits without cramming.
+- **Use 2 pages** only when the material relevant to *this posting* genuinely fills the second page. `tools/verify_layout.py`'s thin-final-page check (a final page more than 35% empty fails) enforces "full"; pick the page count first, then fill or cut to it.
+- `/apply` Step 5b checks the count with `python3 tools/verify_pdf.py <cv.pdf> --max-pages 2`.
+
+Content limits for a **two-page** CV (for one page, roughly halve every row and drop Publications and References unless the posting asks):
 
 | Section | Max budget |
 |---------|-----------|
 | Profile statement | 3-4 lines |
 | Skills | 5 items, each 1-2 lines |
+| Projects (university, personal, student team) | 3-4 projects, 2-3 bullets each |
 | Most recent role | 4-5 bullets |
 | Previous role | 2-3 bullets |
 | Older roles | 2 bullets (1 line each) |
@@ -364,11 +384,20 @@ Cut the lowest-total-score line first, regardless of which section it sits in.
 
 - Do not mechanically cut from the bottom of a static section list without checking relevance. "Cut the oldest role first" is wrong if that role is literally about the skill the posting asks for.
 - Do not cut the one concrete example the cover letter leans on. Relevance is measured against the cover letter you wrote, not just the job posting — interviewers will have read both.
-- Do not cut to fit if the fit is borderline (2.02 pages). Prefer `\enlargethispage{2-3\baselineskip}` on a late section for near-misses; reserve content cuts for genuine overflow (content on page 3 that is more than a single trailing section).
+- Do not cut to fit if the fit is borderline (2.02 pages, or 1.05 pages when aiming for one). Prefer `\enlargethispage{2-3\baselineskip}` on a late section for near-misses; reserve content cuts for genuine overflow (content on page 3 that is more than a single trailing section).
 
 ## Recommended Section Order
 
 The section order varies by role type:
+
+**For Werkstudent / internship / thesis roles (default in this fork):**
+1. Profile statement (3 lines: degree and semester, the posting's core skill area, availability in hours/week and start date)
+2. Core competencies / Skills
+3. Education (reverse chronological; the in-progress Master's first, with its expected completion)
+4. Projects (reverse chronological; the ones in the posting's stack first)
+5. Professional Experience (internships, earlier student jobs, freelance work, teaching)
+6. Languages (with CEFR levels)
+7. Awards / Certifications (only if relevant)
 
 **For technical / data science / ML roles:**
 1. Profile statement / elevator pitch

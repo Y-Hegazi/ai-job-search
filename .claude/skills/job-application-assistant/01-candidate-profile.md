@@ -1,5 +1,5 @@
 ---
-framework_version: 1.2.0
+framework_version: 1.2.0-de.1
 ---
 
 # Candidate Profile
@@ -24,6 +24,15 @@ Otherwise give your permit and your answer to "Will you now or in the future req
 for example "United Kingdom: Graduate visa until 2027-06, requires sponsorship". Read by the Eligibility
 Gate in 04-job-evaluation.md; /setup asks. -->
 - **Work authorization:** [YOUR_WORK_AUTHORIZATION]
+
+### Availability
+<!-- Werkstudent availability, read by the Werkstudent Gate in 04-job-evaluation.md and stated in
+every cover letter. Enrollment end bounds every contract: Werkstudent status ends with exmatriculation.
+Lecture-period hours above 20/week end the Werkstudentenprivileg. /setup asks. -->
+- **Enrolled until:** [YOUR_ENROLLMENT_END]
+- **Hours per week:** [YOUR_SEMESTER_HOURS] in the lecture period; [YOUR_BREAK_HOURS] in semester breaks
+- **Earliest start:** [YOUR_EARLIEST_START]
+- **Open to:** [YOUR_ENGAGEMENT_TYPES] <!-- e.g. "Werkstudent, voluntary internship, Master's thesis from 2027-10" -->
 
 ### Languages
 <!-- Every language you can work in professionally, with your honest level. Used by the
@@ -52,7 +61,9 @@ a hard no, not a gap to smooth over. -->
 <!-- Add more roles as needed -->
 
 ## Independent Projects
-<!-- Projects outside of employment: freelance, open source, personal -->
+<!-- Projects outside of employment: freelance, open source, personal, university and student-team
+projects, thesis and lab work. For a Werkstudent search this section carries as much weight as
+Professional Experience: give each project its stack, your role and a concrete result. -->
 - **[PROJECT_NAME]**: [DESCRIPTION]
 
 ## Technical Skills

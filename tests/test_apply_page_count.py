@@ -30,9 +30,11 @@ def section(path, heading):
 
 
 def page_count_invocations(text):
-    """(document path, page count) for every runnable verify_pdf --pages line."""
+    """(document path, page count) for every runnable verify_pdf --pages or
+    --max-pages line. The Werkstudent fork checks the CV with --max-pages 2
+    (1 page or 2 full pages); the cover letter keeps --pages 1."""
     return re.findall(
-        r"^python3 tools/verify_pdf\.py (\S+) --pages (\d+)\s*$", text, re.MULTILINE
+        r"^python3 tools/verify_pdf\.py (\S+) --(?:max-)?pages (\d+)\s*$", text, re.MULTILINE
     )
 
 
@@ -45,8 +47,8 @@ class ApplyRunsThePageCountCheck(unittest.TestCase):
         self.assertEqual(
             invocations.get("cv/main_<company>_<role>.pdf"),
             "2",
-            "Step 5b must run verify_pdf.py --pages 2 on the CV - the hard "
-            "2-page limit has no other mechanical check",
+            "Step 5b must run verify_pdf.py --max-pages 2 on the CV - the "
+            "page limit has no other mechanical check",
         )
         self.assertEqual(
             invocations.get("cover_letters/cover_<company>_<role>.pdf"),

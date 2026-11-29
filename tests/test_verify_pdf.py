@@ -219,6 +219,21 @@ class VerifyPdfTests(unittest.TestCase):
 
     @patch("tools.verify_pdf._extract_pypdf", return_value=None)
     @patch("tools.verify_pdf.run_tool")
+    def test_max_pages_accepts_fewer_and_equal(self, mock_run_tool, _pypdf):
+        for count in ("1", "2"):
+            mock_run_tool.side_effect = ["ok", f"Pages:          {count}\n"]
+            verify_pdf(self.pdf, max_pages=2)
+
+    @patch("tools.verify_pdf._extract_pypdf", return_value=None)
+    @patch("tools.verify_pdf.run_tool")
+    def test_max_pages_rejects_more(self, mock_run_tool, _pypdf):
+        mock_run_tool.side_effect = ["ok", "Pages:          3\n"]
+
+        with self.assertRaisesRegex(VerificationError, "at most 2 page.*found 3"):
+            verify_pdf(self.pdf, max_pages=2)
+
+    @patch("tools.verify_pdf._extract_pypdf", return_value=None)
+    @patch("tools.verify_pdf.run_tool")
     def test_rejects_too_little_extractable_text(self, mock_run_tool, _pypdf):
         mock_run_tool.side_effect = ["short", "Pages:          1\n"]
 

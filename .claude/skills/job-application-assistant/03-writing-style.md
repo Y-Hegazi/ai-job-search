@@ -1,5 +1,5 @@
 ---
-framework_version: 1.2.1
+framework_version: 1.2.1-de.1
 ---
 
 # Writing Style Guide
@@ -100,6 +100,13 @@ The cover letter is **not a CV repetition**. It should be forward-looking:
 - Lead with stakeholder communication, project coordination, client interaction
 - Emphasize ability to bridge technical and business perspectives
 
+### Werkstudent / internship / thesis roles
+- Lead with **projects in the posting's stack** (what was built, with which tools, what it did), then coursework that maps to the role's tasks
+- Treat freelance work, teaching and student-team work as real experience: name the result, not just the activity
+- Show what the candidate wants to learn in this team, tied to their degree focus; a working student is hired partly for potential
+- State availability (hours/week, start date, semester) plainly in one sentence; it is a screening criterion, not a formality
+- Do not apologise for lacking industry years: the role does not ask for them
+
 ### Leadership/Senior roles
 - Lead with project management, mentoring, course development
 - Frame advanced degrees as evidence of independent project delivery
@@ -108,3 +115,4 @@ The cover letter is **not a CV repetition**. It should be forward-looking:
 - Default to the language of the job posting
 - Cover letters in the posting's language should feel natural, not translated
 - Slightly warmer, more personal tone may be acceptable in some languages
+- German letters are more formal and more direct than English ones: fewer adjectives, no superlatives, no exclamation marks; follow `06-cover-letter-templates.md` → **Anschreiben** for layout, salutation and closing

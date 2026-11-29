@@ -72,6 +72,19 @@ The core workflow (self-profiling, fit evaluation, and the drafter-reviewer appl
 
 The framework encodes career guidance best practices, including structured evaluation criteria, forward-looking cover letter framing, and optional salary benchmarking.
 
+## This fork: German Werkstudent (working student) edition
+
+This branch adapts the workflow to **working-student, internship and thesis roles in German tech**:
+
+- **Werkstudent Gate** in `04-job-evaluation.md`: rejects full-time, senior and >20h/week-in-semester roles, flags contracts that outlast enrollment; `/rank` and `/scrape` enforce it through the Location & Logistics veto.
+- **Availability block** in the profile (enrolled until, hours per week in semester and breaks, earliest start, internship/thesis openness), asked by `/setup` and stated in every cover letter.
+- **Student experience scoring:** projects, coursework, teaching and freelance work count as experience.
+- **CV: 1 page or 2 full pages** (`verify_pdf.py --max-pages 2`), German Lebenslauf conventions and a Werkstudent section order in `05-cv-templates.md`.
+- **Anschreiben conventions** (subject line, du/Sie, German salutation and closing, availability sentence) in `06-cover-letter-templates.md`.
+- **Werkstudent query patterns** and German job boards in `search-queries.md`.
+
+Changed framework files carry a `-de.N` suffix on `framework_version`, so `tools/check_upstream_updates.py` still reports newer upstream versions.
+
 ## Quick start
 
 > 🎥 **Prefer to see it in action first?** [The Next New Thing did a hands-on walkthrough](https://www.youtube.com/watch?v=HoVxjMNFYv4) of how the workflow is actually used, from setup to a finished application (recorded August 2026 - commands may have evolved since).
